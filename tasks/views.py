@@ -123,6 +123,10 @@ def create_task(request):
     if request.method == 'POST':
         data = json.loads(request.body)
 
+        priority = data.get('priority', 'medium')
+        if priority not in ('low', 'medium', 'high'):
+            return JsonResponse({'error': 'Invalid priority'}, status=400)
+
         try:
             project = Project.objects.get(
                 id=data['project_id'],
