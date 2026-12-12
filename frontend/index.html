@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>TaskFlow - Project Management Tool</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Manage projects. Organize tasks. Work together.</p>
+    </header>
+
+    <main>
+
+        <!-- AUTHENTICATION SECTION -->
+        <section id="auth-section">
+
+            <div class="auth-card">
+
+                <h2>Welcome to TaskFlow</h2>
+
+                <!-- REGISTER FORM -->
+                <div id="register-form">
+
+                    <h3>Create Account</h3>
+
+                    <input
+                        type="text"
+                        id="reg-username"
+                        placeholder="Username"
+                    >
+
+                    <input
+                        type="email"
+                        id="reg-email"
+                        placeholder="Email"
+                    >
+
+                    <input
+                        type="password"
+                        id="reg-password"
+                        placeholder="Password"
+                    >
+
+                    <button type="button" onclick="registerUser()">
+                        Register
+                    </button>
+
+                    <p>
+                        Already registered?
+                        <a href="#" onclick="showLogin(); return false;">
+                            Login
+                        </a>
+                    </p>
+
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="login-form" class="hidden">
+
+                    <h3>Login</h3>
+
+                    <input
+                        type="text"
+                        id="login-username"
+                        placeholder="Username"
+                    >
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Password"
+                    >
+
+                    <button type="button" onclick="loginUser()">
+                        Login
+                    </button>
+
+                    <p>
+                        New user?
+                        <a href="#" onclick="showRegister(); return false;">
+                            Register
+                        </a>
+                    </p>
+
+                </div>
+
+                <p id="auth-message"></p>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="hidden">
+
+            <div class="dashboard-heading">
+
+                <h2>My Dashboard</h2>
+
+                <button type="button" onclick="logoutUser()">
+                    Logout
+                </button>
+
+            </div>
+
+            <!-- CREATE PROJECT -->
+            <section class="create-project">
+
+                <h3>Create New Project</h3>
+
+                <input
+                    type="text"
+                    id="project-name"
+                    placeholder="Project name"
+                >
+
+                <textarea
+                    id="project-description"
+                    placeholder="Project description"
+                ></textarea>
+
+                <button type="button" onclick="createProject()">
+                    Create Project
+                </button>
+
+            </section>
+
+            <!-- PROJECT LIST -->
+            <section>
+
+                <h3>My Projects</h3>
+
+                <div id="projects-list"></div>
+
+            </section>
+
+            <!-- PROJECT DETAILS -->
+            <section id="project-details" class="hidden">
+
+                <h2 id="selected-project-name"></h2>
+
+                <!-- PROJECT MEMBERS -->
+                <div class="project-actions">
+
+                    <h3>Add Project Member</h3>
+
+                    <input
+                        type="text"
+                        id="member-username"
+                        placeholder="Member username"
+                    >
+
+                    <button type="button" onclick="addMember()">
+                        Add Member
+                    </button>
+
+                    <button type="button" onclick="loadMembers()">
+                        View Members
+                    </button>
+
+                    <div id="members-list"></div>
+
+                </div>
+
+                <!-- CREATE TASK -->
+                <div class="create-task">
+
+                    <h3>Create Task</h3>
+
+                    <input
+                        type="text"
+                        id="task-title"
+                        placeholder="Task title"
+                    >
+
+                    <textarea
+                        id="task-description"
+                        placeholder="Task description"
+                    ></textarea>
+
+                    <select id="task-priority" aria-label="Task priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+
+                    <button type="button" onclick="createTask()">
+                        Add Task
+                    </button>
+
+                </div>
+
+                <!-- TASK LIST -->
+                <div id="tasks-list"></div>
+
+            </section>
+
+            <p id="dashboard-message"></p>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js?v=20261212-8"></script>
+
+</body>
+</html>
