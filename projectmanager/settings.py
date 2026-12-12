@@ -2,7 +2,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY =844a#1^bc5-l$y#!ocx)*ut^di6x^@bt22!95y&!#_&7te7t2d
+SECRET_KEY = os.environ.get("SECRET_KEY")
 
 DEBUG = True
 
